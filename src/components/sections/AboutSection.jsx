@@ -14,7 +14,7 @@ export default function AboutSection() {
                     <img src="/assets/img/icon/magic02.svg" alt="Magic Icon" />
                     <span>About us</span>
                   </span>
-                  <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '36px' }}>
+                  <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(24px, 5vw, 36px)' }}>
                     Empowering Your Digital Presence with Innovation
                   </h2>
                   <p className="content mt-3" style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: '1.7' }}>
@@ -48,7 +48,7 @@ export default function AboutSection() {
                     style={{ borderRadius: '16px', maxHeight: '280px', objectFit: 'cover' }}
                   />
                   <div className="d-flex align-items-center justify-content-center gap-3 p-3" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '14px' }}>
-                    <h3 className="text-primary mb-0" style={{ fontWeight: '800', fontSize: '32px' }}>10+</h3>
+                    <h3 className="text-primary mb-0" style={{ fontWeight: '800', fontSize: 'clamp(24px, 4.5vw, 32px)' }}>10+</h3>
                     <span className="text-white text-start" style={{ fontSize: '14px', maxWidth: '280px' }}>
                       Skilled team members dedicated to engineering excellence.
                     </span>

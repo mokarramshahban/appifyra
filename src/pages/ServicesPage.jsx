@@ -75,7 +75,7 @@ export default function ServicesPage() {
         {/* Detailed Solutions Grid */}
         <div className="pt-80 pb-60">
           <div className="sec-title--two sec-title--three text-center mb-50">
-            <h3 className="title text-white" style={{ fontSize: '32px' }}>Why Choose Appifyra For Your Project</h3>
+            <h3 className="title text-white" style={{ fontSize: 'clamp(22px, 4.5vw, 32px)' }}>Why Choose Appifyra For Your Project</h3>
           </div>
 
           <div className="row g-4">

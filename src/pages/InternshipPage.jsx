@@ -131,7 +131,7 @@ export default function InternshipPage() {
             className="title text-white" 
             style={{ 
               fontWeight: '800', 
-              fontSize: '44px', 
+              fontSize: 'clamp(28px, 5.5vw, 44px)', 
               letterSpacing: '-1px' 
             }}
           >
@@ -245,7 +245,7 @@ export default function InternshipPage() {
             <i className="fas fa-layer-group"></i>
             <span>TECHNICAL TRACKS</span>
           </span>
-          <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '32px' }}>Available Internship Domains</h2>
+          <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(22px, 4.5vw, 32px)' }}>Available Internship Domains</h2>
         </div>
 
         <div className="row g-4 mb-80">
@@ -287,7 +287,7 @@ export default function InternshipPage() {
         <section className="program-benefits mb-80">
           <div className="p-4 p-md-5" style={{ backgroundColor: 'rgba(15, 18, 41, 0.8)', border: '1px solid rgba(174, 109, 254, 0.3)', borderRadius: '24px' }}>
             <div className="sec-title--two text-center mb-50">
-              <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '32px' }}>
+              <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(22px, 4.5vw, 32px)' }}>
                 Program Deliverables & Candidate Benefits
               </h2>
             </div>

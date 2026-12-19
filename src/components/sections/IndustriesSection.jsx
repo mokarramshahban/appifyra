@@ -83,7 +83,7 @@ export default function IndustriesSection() {
             className="title text-white" 
             style={{ 
               fontWeight: '800', 
-              fontSize: '36px', 
+              fontSize: 'clamp(24px, 5vw, 36px)', 
               letterSpacing: '-0.5px' 
             }}
           >
