@@ -112,7 +112,7 @@ export default function ContactSection() {
                   <span className="badge bg-primary mb-2" style={{ borderRadius: '20px', padding: '6px 14px' }}>
                     <i className="fas fa-paper-plane me-1"></i> Get In Touch
                   </span>
-                  <h2 className="text-white mb-3" style={{ fontWeight: '800', fontSize: '36px' }}>Let's Connect</h2>
+                  <h2 className="text-white mb-3" style={{ fontWeight: '800', fontSize: 'clamp(24px, 5vw, 36px)' }}>Let's Connect</h2>
                   <p className="text-muted mb-4" style={{ fontSize: '14px', lineHeight: '1.6' }}>
                     Have a project in mind or questions about our internship programs & digital services? Reach out to us directly or send an inquiry.
                   </p>

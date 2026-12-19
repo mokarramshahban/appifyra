@@ -34,7 +34,9 @@ export default function BrandMarquee() {
             GLOBAL TRUSTED PARTNERS
           </span>
           <h3 className="text-white mb-1" style={{ fontWeight: '700', fontSize: '26px' }}>
-            50+ Clients & Tech Partners Worldwide
+          <h3 className="text-center text-white mb-4" style={{ fontSize: 'clamp(16px, 3.5vw, 20px)', fontWeight: '600', opacity: 0.9 }}>
+        Trusted Technology &amp; Ecosystem
+      </h3>
           </h3>
           <p className="text-muted mb-0" style={{ fontSize: '14px' }}>
             Delivering Excellence Globally • Unmatched Speed & Security

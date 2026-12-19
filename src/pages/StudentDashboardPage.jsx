@@ -142,7 +142,7 @@ export default function StudentDashboardPage() {
                 </h2>
                 <p className="text-muted mb-4" style={{ fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase' }}>This Credential is Proudly Awarded To</p>
                 
-                <h1 className="text-white mb-3" style={{ fontWeight: '800', fontSize: '42px', color: '#4ade80', letterSpacing: '1px' }}>
+                <h1 className="text-white mb-3" style={{ fontWeight: '800', fontSize: 'clamp(26px, 7vw, 42px)', color: '#4ade80', letterSpacing: '1px', wordBreak: 'break-word' }}>
                   {previewCert.studentName}
                 </h1>
 
@@ -157,7 +157,7 @@ export default function StudentDashboardPage() {
                   
                   return (
                     <div className="mb-4">
-                      <h3 className="mb-2" style={{ color: '#c084fc', fontWeight: '700', fontSize: '30px' }}>
+                      <h3 className="mb-2" style={{ color: '#c084fc', fontWeight: '700', fontSize: 'clamp(20px, 5vw, 30px)', wordBreak: 'break-word' }}>
                         {title}
                       </h3>
                       {cleanDuration && (
@@ -171,15 +171,15 @@ export default function StudentDashboardPage() {
 
                 {/* Certificate Badges & Signatory Footer Grid */}
                 <div className="mt-5 pt-4" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.15)' }}>
-                  <div className="row align-items-center">
-                    <div className="col-4 text-start">
+                  <div className="row align-items-center gy-4">
+                    <div className="col-12 col-md-4 text-center text-md-start">
                       <span className="text-muted text-uppercase d-block" style={{ fontSize: '11px', letterSpacing: '1px' }}>Certificate ID</span>
                       <strong className="text-warning font-monospace d-block mb-2" style={{ fontSize: '16px' }}>{previewCert.certificateId}</strong>
                       <span className="text-muted text-uppercase d-block" style={{ fontSize: '11px', letterSpacing: '1px' }}>Issue Date</span>
                       <strong className="text-white" style={{ fontSize: '14px' }}>{previewCert.issueDate || 'July 26, 2026'}</strong>
                     </div>
 
-                    <div className="col-4 text-center">
+                    <div className="col-12 col-md-4 text-center">
                       <div 
                         className="d-inline-flex flex-column align-items-center justify-content-center"
                         style={{
@@ -195,7 +195,7 @@ export default function StudentDashboardPage() {
                       </div>
                     </div>
 
-                    <div className="col-4 text-end">
+                    <div className="col-12 col-md-4 text-center text-md-end">
                       <span className="text-muted text-uppercase d-block" style={{ fontSize: '11px', letterSpacing: '1px' }}>Performance Grade</span>
                       <strong className="text-info d-block" style={{ fontSize: '16px' }}>{previewCert.performanceGrade || previewCert.grade || 'Excellence (A+)'}</strong>
                     </div>

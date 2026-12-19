@@ -97,7 +97,7 @@ export default function AboutPage() {
               className="text-white mb-4" 
               style={{ 
                 fontWeight: '800', 
-                fontSize: '48px', 
+                fontSize: 'clamp(28px, 6vw, 48px)', 
                 letterSpacing: '-1px',
                 lineHeight: '1.2'
               }}
@@ -215,7 +215,7 @@ export default function AboutPage() {
               <i className="fas fa-layer-group"></i>
               <span>OUR CORE CAPABILITIES</span>
             </span>
-            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '36px' }}>
+            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(24px, 5vw, 36px)' }}>
               What Drives Appifyra Forward
             </h2>
           </div>
@@ -276,7 +276,7 @@ export default function AboutPage() {
                   }}
                 >
                   <i className={`${st.icon} mb-3`} style={{ fontSize: '32px', color: st.color }}></i>
-                  <h2 className="text-white mb-1" style={{ fontWeight: '800', fontSize: '38px', color: st.color }}>
+                  <h2 className="text-white mb-1" style={{ fontWeight: '800', fontSize: 'clamp(26px, 5vw, 38px)', color: st.color }}>
                     {st.number}
                   </h2>
                   <p className="text-muted mb-0" style={{ fontSize: '14px' }}>
@@ -307,7 +307,7 @@ export default function AboutPage() {
               <i className="fas fa-code"></i>
               <span>TECHNOLOGY ECOSYSTEM</span>
             </span>
-            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '36px' }}>
+            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(24px, 5vw, 36px)' }}>
               Built with Modern Cutting-Edge Stacks
             </h2>
           </div>
@@ -353,7 +353,7 @@ export default function AboutPage() {
       <section className="timeline-section mb-100">
         <div className="container">
           <div className="sec-title--two text-center mb-60">
-            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '36px' }}>
+            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(24px, 5vw, 36px)' }}>
               Our Milestone Journey of Growth
             </h2>
           </div>
@@ -396,7 +396,7 @@ export default function AboutPage() {
       <section className="faq-section mb-100">
         <div className="container">
           <div className="sec-title--two text-center mb-60">
-            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: '36px' }}>
+            <h2 className="title text-white" style={{ fontWeight: '800', fontSize: 'clamp(24px, 5vw, 36px)' }}>
               Frequently Asked Questions
             </h2>
             <p className="text-muted mx-auto mt-2" style={{ maxWidth: '600px', fontSize: '14px' }}>
