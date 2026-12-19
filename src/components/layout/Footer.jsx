@@ -30,12 +30,13 @@ export default function Footer() {
 
   return (
     <footer 
-      className="footer footer-style-two footer-style-three pt-120 pos-rel bg-slate-50 dark:bg-[#060813] dark:bg-[url('/assets/img/bg/footer_overly.png')] dark:bg-cover dark:bg-center"
+      className="footer bg_img footer-style-two footer-style-three pt-120 pos-rel" 
+      style={{ backgroundColor: '#010315', backgroundImage: 'url(/assets/img/bg/footer_overly.png)' }}
     >
       <div className="container">
         <div className="xb-footer">
           <div className="sec-title--two sec-title--three text-center mb-40">
-            <span className="sub-title !bg-purple-100 !text-purple-900 border border-purple-200 dark:!bg-purple-900/30 dark:!text-purple-300 px-3 py-1 rounded-full inline-flex items-center gap-2 mb-4">
+            <span className="sub-title">
               <img src="/assets/img/icon/airdrop01.svg" alt="Airdrop Icon" />
               <span>Join the Appifyra community</span>
             </span>
@@ -103,13 +104,13 @@ export default function Footer() {
                 />
 
                 {errorMsg && (
-                  <p style={{ color: 'var(--color-error)', fontSize: '12px', marginTop: '4px' }}>
+                  <p style={{ color: '#f87171', fontSize: '12px', marginTop: '4px' }}>
                     {errorMsg}
                   </p>
                 )}
 
                 {submitted && (
-                  <p style={{ color: 'var(--color-success)', fontSize: '13px', marginTop: '8px' }}>
+                  <p style={{ color: '#4ade80', fontSize: '13px', marginTop: '8px' }}>
                     Thank you for subscribing!
                   </p>
                 )}
@@ -120,9 +121,9 @@ export default function Footer() {
           <div className="footer-copyright mt-50 ul_li_between border-top border-secondary pt-4 pb-4">
             <p className="copyright mb-0">Copyright © 2025 <Link to="/">Appifyra</Link>. All rights reserved.</p>
             <div className="legal-links d-flex align-items-center gap-3">
-              <Link to="/privacy-policy" style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>Privacy Policy</Link>
-              <Link to="/terms-of-service" style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>Terms of Service</Link>
-              <Link to="/cookie-policy" style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>Cookie Policy</Link>
+              <Link to="/privacy-policy" style={{ fontSize: '14px', color: '#a0a0a0' }}>Privacy Policy</Link>
+              <Link to="/terms-of-service" style={{ fontSize: '14px', color: '#a0a0a0' }}>Terms of Service</Link>
+              <Link to="/cookie-policy" style={{ fontSize: '14px', color: '#a0a0a0' }}>Cookie Policy</Link>
             </div>
           </div>
         </div>

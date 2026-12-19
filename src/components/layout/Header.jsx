@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
 import UserAvatar from '../common/UserAvatar';
 
 export default function Header() {
@@ -12,7 +11,6 @@ export default function Header() {
   
   const location = useLocation();
   const { currentUser, loginWithGoogle, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const isAdmin = currentUser?.email === 'appifyra@gmail.com';
   const profileRef = useRef(null);
 
@@ -51,43 +49,43 @@ export default function Header() {
   };
 
   return (
-    <header id="xb-header-area" className="w-full sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 dark:bg-[#060813]/90 dark:border-slate-800" style={{ overflow: 'visible' }}>
+    <header id="xb-header-area" className="header-area header-style-three header-transparent" style={{ overflow: 'visible' }}>
       <div className={`xb-header stricky original ${isSticky ? 'stricky-fixed stricked-menu' : ''}`} style={{ overflow: 'visible' }}>
         <div className="container" style={{ overflow: 'visible' }}>
-          <div className="flex justify-between items-center w-full py-4" style={{ overflow: 'visible' }}>
+          <div className="header__wrap ul_li_between" style={{ overflow: 'visible' }}>
             {/* Logo */}
             <div className="header-logo">
               <Link to="/">
-                <img src="/assets/img/logo/appifyra logo white.svg" alt="Appifyra Logo" className="invert dark:invert-0" />
+                <img src="/assets/img/logo/appifyra logo white.svg" alt="Appifyra Logo" />
               </Link>
             </div>
             
             {/* Clean Desktop Navigation Bar */}
-            <div className="main-menu__wrap flex items-center">
-              <nav className="main-menu">
-                <ul className="hidden lg:flex md:flex items-center gap-6" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+            <div className="main-menu__wrap ul_li navbar navbar-expand-xl">
+              <nav className="main-menu collapse navbar-collapse" style={{ overflow: 'visible' }}>
+                <ul style={{ overflow: 'visible' }}>
                   <li>
-                    <NavLink to="/" end className={({ isActive }) => isActive ? "!text-blue-600 font-bold dark:!text-white dark:bg-slate-800/50 px-3 py-2 rounded-md transition-all" : "!text-slate-900 font-semibold hover:!text-blue-600 dark:!text-slate-100 dark:hover:!text-blue-400 px-3 py-2 rounded-md transition-all"}>
+                    <NavLink to="/" end className={({ isActive }) => isActive ? "active" : ""}>
                       <span>Home</span>
                     </NavLink>
                   </li>
                   <li>
-                    <NavLink to="/about" className={({ isActive }) => isActive ? "!text-blue-600 font-bold dark:!text-white dark:bg-slate-800/50 px-3 py-2 rounded-md transition-all" : "!text-slate-900 font-semibold hover:!text-blue-600 dark:!text-slate-100 dark:hover:!text-blue-400 px-3 py-2 rounded-md transition-all"}>
+                    <NavLink to="/about" className={({ isActive }) => isActive ? "active" : ""}>
                       <span>About Us</span>
                     </NavLink>
                   </li>
                   <li>
-                    <NavLink to="/services" className={({ isActive }) => isActive ? "!text-blue-600 font-bold dark:!text-white dark:bg-slate-800/50 px-3 py-2 rounded-md transition-all" : "!text-slate-900 font-semibold hover:!text-blue-600 dark:!text-slate-100 dark:hover:!text-blue-400 px-3 py-2 rounded-md transition-all"}>
+                    <NavLink to="/services" className={({ isActive }) => isActive ? "active" : ""}>
                       <span>Services</span>
                     </NavLink>
                   </li>
                   <li>
-                    <NavLink to="/internship" className={({ isActive }) => isActive ? "!text-blue-600 font-bold dark:!text-white dark:bg-slate-800/50 px-3 py-2 rounded-md transition-all" : "!text-slate-900 font-semibold hover:!text-blue-600 dark:!text-slate-100 dark:hover:!text-blue-400 px-3 py-2 rounded-md transition-all"}>
+                    <NavLink to="/internship" className={({ isActive }) => isActive ? "active" : ""}>
                       <span>Internship</span>
                     </NavLink>
                   </li>
                   <li>
-                    <NavLink to="/contact" className={({ isActive }) => isActive ? "!text-blue-600 font-bold dark:!text-white dark:bg-slate-800/50 px-3 py-2 rounded-md transition-all" : "!text-slate-900 font-semibold hover:!text-blue-600 dark:!text-slate-100 dark:hover:!text-blue-400 px-3 py-2 rounded-md transition-all"}>
+                    <NavLink to="/contact" className={({ isActive }) => isActive ? "active" : ""}>
                       <span>Contact</span>
                     </NavLink>
                   </li>
@@ -119,17 +117,17 @@ export default function Header() {
                           top: '100%', 
                           left: 0,
                           minWidth: '210px',
-                          backgroundColor: 'var(--color-bg-card)',
+                          backgroundColor: '#090536',
                           border: '1px solid rgba(174, 109, 254, 0.3)',
                           borderRadius: '12px',
                           padding: '10px 0',
-                          boxShadow: '0 10px 30px var(--card-bg)',
+                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.6)',
                           zIndex: 9999
                         }}
                       >
                         <li>
-                          <Link to="/verify" className="py-2 px-3 text-main d-flex align-items-center gap-2">
-                            <i className="fas fa-certificate" style={{ color: 'var(--color-success)' }}></i>
+                          <Link to="/verify" className="py-2 px-3 text-white d-flex align-items-center gap-2">
+                            <i className="fas fa-certificate" style={{ color: '#38bdf8' }}></i>
                             <span>Verify Certificate</span>
                           </Link>
                         </li>
@@ -139,26 +137,8 @@ export default function Header() {
                 </ul>
               </nav>
 
-              {/* Theme Toggle & User Profile */}
-              <div className="ms-4 d-none d-xl-flex align-items-center gap-3" ref={profileRef} style={{ position: 'relative' }}>
-                
-                {/* Theme Toggle Button */}
-                <button 
-                  onClick={toggleTheme}
-                  className="btn btn-sm"
-                  style={{
-                    width: '36px', height: '36px', borderRadius: '50%',
-                    backgroundColor: 'var(--input-bg)',
-                    border: '1px solid var(--color-border-light)',
-                    color: 'var(--color-text-main)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    transition: 'all 0.3s ease'
-                  }}
-                  aria-label="Toggle Theme"
-                >
-                  <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
-                </button>
-
+              {/* User Profile & Auth Widget */}
+              <div className="ms-4 d-none d-xl-block" ref={profileRef} style={{ position: 'relative' }}>
                 {currentUser ? (
                   <div style={{ position: 'relative' }}>
                     <div 
@@ -170,31 +150,35 @@ export default function Header() {
                         cursor: 'pointer', 
                         padding: '4px 12px 4px 6px', 
                         borderRadius: '30px', 
-                        backgroundColor: 'var(--input-bg)', 
-                        border: '1px solid var(--color-border-light)',
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)', 
+                        border: '1px solid rgba(255, 255, 255, 0.2)',
                         transition: 'all 0.2s'
                       }}
                     >
                       <UserAvatar name={currentUser.displayName || currentUser.email} size={28} />
-                      <span className="text-main" style={{ fontSize: '13px', fontWeight: '500', maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span className="text-white" style={{ fontSize: '13px', fontWeight: '500', maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {currentUser.displayName?.split(' ')[0] || 'User'}
                       </span>
-                      <i className="far fa-angle-down text-muted" style={{ fontSize: '11px', transform: isProfileMenuOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}></i>
+                      <i className="far fa-angle-down text-white-50" style={{ fontSize: '11px', transform: isProfileMenuOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}></i>
                     </div>
 
                     {/* Floating Overlay Profile Dropdown */}
                     {isProfileMenuOpen && (
                       <div 
-                        className="p-3 text-main bg-white dark:bg-[#0d1226] border border-indigo-200 border-b-4 border-b-blue-500 shadow-sm dark:border-none" style={{ position: 'absolute',
+                        className="p-3 text-white"
+                        style={{
+                          position: 'absolute',
                           top: 'calc(100% + 10px)',
                           right: 0,
                           minWidth: '220px',
-                          
+                          backgroundColor: '#090536',
+                          border: '1px solid rgba(174, 109, 254, 0.4)',
                           borderRadius: '16px',
                           boxShadow: '0 15px 35px rgba(0, 0, 0, 0.7)',
-                          zIndex: 9999 }}
+                          zIndex: 9999
+                        }}
                       >
-                        <div className="pb-2 mb-2 d-flex align-items-center gap-2" style={{ borderBottom: '1px solid var(--input-border)' }}>
+                        <div className="pb-2 mb-2 d-flex align-items-center gap-2" style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
                           <UserAvatar name={currentUser.displayName || currentUser.email} size={32} />
                           <div style={{ overflow: 'hidden' }}>
                             <div style={{ fontSize: '13px', fontWeight: '600' }}>{currentUser.displayName}</div>
@@ -206,14 +190,14 @@ export default function Header() {
                           <li className="mb-2">
                             <Link 
                               to={isAdmin ? "/admin" : "/dashboard"} 
-                              className="text-main d-flex align-items-center gap-2 py-1"
+                              className="text-white d-flex align-items-center gap-2 py-1"
                               onClick={() => setIsProfileMenuOpen(false)}
                             >
                               <i className={`fas ${isAdmin ? 'fa-user-shield text-success' : 'fa-th-large text-primary'}`}></i>
                               <span>{isAdmin ? "Admin Panel" : "My Dashboard"}</span>
                             </Link>
                           </li>
-                          <li className="pt-2" style={{ borderTop: '1px solid var(--input-border)' }}>
+                          <li className="pt-2" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
                             <button 
                               onClick={logout} 
                               className="btn btn-sm btn-outline-danger w-100 text-start d-flex align-items-center gap-2"
@@ -229,12 +213,14 @@ export default function Header() {
                 ) : (
                   <button 
                     onClick={loginWithGoogle} 
-                    className="btn btn-sm text-main" 
-                    style={{ borderRadius: '20px',
+                    className="btn btn-sm text-white" 
+                    style={{
+                      background: 'linear-gradient(90deg, #431DAB 0%, #AE6DFE 100%)',
+                      borderRadius: '20px',
                       fontSize: '13px',
                       fontWeight: '600',
                       padding: '6px 18px'
-                     }}
+                    }}
                   >
                     <i className="fab fa-google me-1"></i> Sign In
                   </button>
@@ -244,21 +230,6 @@ export default function Header() {
 
             {/* Mobile Header Buttons */}
             <div className="header-bar-mobile side-menu d-xl-none d-flex align-items-center gap-2">
-              <button 
-                onClick={toggleTheme}
-                className="btn btn-sm me-1"
-                style={{
-                  width: '32px', height: '32px', borderRadius: '50%',
-                  backgroundColor: 'var(--input-bg)',
-                  border: '1px solid var(--color-border-light)',
-                  color: 'var(--color-text-main)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center'
-                }}
-                aria-label="Toggle Theme"
-              >
-                <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} style={{ fontSize: '13px' }}></i>
-              </button>
-
               {currentUser ? (
                 <button 
                   onClick={logout} 
@@ -270,8 +241,8 @@ export default function Header() {
               ) : (
                 <button 
                   onClick={loginWithGoogle} 
-                  className="btn btn-sm text-main me-2" 
-                  style={{ background: 'var(--color-primary)', borderRadius: '15px', fontSize: '11px' }}
+                  className="btn btn-sm text-white me-2" 
+                  style={{ background: '#431DAB', borderRadius: '15px', fontSize: '11px' }}
                 >
                   Sign In
                 </button>

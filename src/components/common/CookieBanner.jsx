@@ -30,14 +30,14 @@ const CookieBanner = () => {
       left: 0,
       width: '100%',
       backgroundColor: '#111',
-      color: 'var(--color-text-main)',
+      color: '#fff',
       padding: '15px 20px',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
       zIndex: 9999,
-      boxShadow: '0 -2px 10px var(--card-bg)',
+      boxShadow: '0 -2px 10px rgba(0,0,0,0.5)',
       fontFamily: 'inherit'
     }}>
       <div style={{ textAlign: 'center', marginBottom: '12px', fontSize: '14px' }}>
@@ -49,7 +49,7 @@ const CookieBanner = () => {
           onClick={handleReject} 
           style={{
             backgroundColor: 'transparent',
-            color: 'var(--color-text-main)',
+            color: '#fff',
             border: '1px solid rgba(255, 255, 255, 0.4)',
             padding: '8px 20px',
             cursor: 'pointer',
@@ -64,8 +64,8 @@ const CookieBanner = () => {
           onClick={handleAccept} 
           style={{
             backgroundColor: 'var(--tg-theme-primary)',
-            color: 'var(--color-text-main)',
-            
+            color: '#fff',
+            border: 'none',
             padding: '8px 20px',
             cursor: 'pointer',
             borderRadius: '4px',

@@ -1,20 +1,16 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   GLOBAL DESIGN VARIABLES & STANDARDIZATION (DARK MODE DEFAULT)
+   GLOBAL DESIGN VARIABLES & STANDARDIZATION
    ────────────────────────────────────────────────────────────────────────── */
-:root, [data-theme="dark"] {
+:root {
   --color-primary: #431DAB;
   --color-primary-light: #AE6DFE;
   --color-success: #4ade80;
   --color-success-dark: #22c55e;
   --color-error: #ef4444;
-  --color-bg-dark: #060813;
-  --color-bg-card: #0d1226;
-  --color-bg-card-elevated: #141b36;
-  --color-glassmorphism: rgba(6, 8, 19, 0.80);
-  --color-text-main: #f1f5f9;
+  --color-bg-dark: #010315;
+  --color-bg-card: rgba(9, 5, 54, 0.88);
+  --color-text-main: #f8fafc;
   --color-text-muted: #94a3b8;
-  --color-border: rgba(30, 41, 59, 0.8);
-  --color-border-light: rgba(51, 65, 85, 0.8);
   
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -28,70 +24,12 @@
   
   --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --focus-ring: 0 0 0 3px rgba(174, 109, 254, 0.5);
-
-  --video-opacity: 0.28;
-  --hero-gradient: radial-gradient(circle at center, rgba(1, 3, 21, 0.4) 0%, rgba(1, 3, 21, 0.85) 100%);
-}
-
-/* LIGHT MODE OVERRIDES - Clean White Background Like Apple/Google */
-[data-theme="light"] {
-  --color-primary: #431DAB;
-  --color-primary-light: #7c3aed;
-  --color-success: #16a34a;
-  --color-success-dark: #15803d;
-  --color-error: #dc2626;
-  --color-bg-dark: #ffffff;  /* PURE WHITE for all pages */
-  --color-bg-card: #ffffff;  /* White cards */
-  --color-bg-card-elevated: #ffffff;  /* White elevated cards */
-  --color-glassmorphism: rgba(255, 255, 255, 0.95);
-  --color-text-main: #0f172a;  /* Dark slate for text */
-  --color-text-muted: #475569;  /* Medium slate for secondary text */
-  --color-border: #e5e7eb;  /* Light gray borders */
-  --color-border-light: #f3f4f6;  /* Lighter gray borders */
-  --section-bg: #ffffff;  /* White for sections */
-  --card-bg: #ffffff;  /* White for cards */
-  --input-bg: #f9fafb;  /* Very light gray for inputs */
-  --input-border: #e5e7eb;  /* Light gray for input borders */
-  --badge-bg: #f0f4ff;  /* Light blue for badges */
-  --badge-text: #3730a3;  /* Dark indigo for badge text */
-  --header-bg: rgba(255, 255, 255, 0.95);  /* White navbar */
-  --header-border: #e5e7eb;  /* Light border */
-  --nav-text: #0f172a;  /* Dark text for nav */
-  --nav-text-hover: #1f2937;  /* Darker on hover */
-
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 1px 3px rgba(0,0,0,0.1);
-  --shadow-lg: 0 4px 6px rgba(0,0,0,0.1);
-  --shadow-primary: 0 10px 15px rgba(67, 29, 171, 0.1);
-
-  --video-opacity: 0.08;
-  --hero-gradient: radial-gradient(circle at center, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 1) 100%);
-}
-
-.hero-video-gradient-mask {
-  background: var(--hero-gradient) !important;
-  transition: background 0.3s ease;
 }
 
 /* Global Typography & Core Overrides */
 body {
-  background-color: var(--color-bg-dark) !important;
   color: var(--color-text-main);
   line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Fix text-white and Bootstrap overwrites in light mode */
-[data-theme="light"] .text-white {
-  color: var(--color-text-main) !important;
-}
-
-[data-theme="light"] .text-white-50 {
-  color: var(--color-text-muted) !important;
-}
-
-[data-theme="light"] .text-muted {
-  color: var(--color-text-muted) !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -326,12 +264,6 @@ html, body {
     margin: 0;
   }
 
-  html, body {
-    height: 100vh !important;
-    overflow: hidden !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
   body * {
     visibility: hidden !important;
   }
@@ -366,86 +298,4 @@ html, body {
   .no-print {
     display: none !important;
   }
-}
-
-/* Component Tokens & Theme Standardization */
-:root, [data-theme="dark"] {
-  --header-bg: rgba(6, 8, 19, 0.80);
-  --header-border: rgba(30, 41, 59, 0.8);
-  --nav-text: #cbd5e1;
-  --nav-text-hover: #f8fafc;
-  --card-bg: #0d1226;
-  --card-border: rgba(30, 41, 59, 0.8);
-  --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-  --section-bg: #060813;
-  --badge-bg: rgba(59, 130, 246, 0.15);
-  --badge-text: #60a5fa;
-  --input-bg: #141b36;
-  --input-border: #1e293b;
-}
-
-[data-theme="light"] {
-  --header-bg: rgba(255, 255, 255, 0.80);
-  --header-border: rgba(226, 232, 240, 0.8);
-  --nav-text: #334155;
-  --nav-text-hover: #0f172a;
-  --card-bg: #ffffff;
-  --card-border: rgba(226, 232, 240, 0.9);
-  --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  --section-bg: #f8fafc;
-  --badge-bg: #e0e7ff;
-  --badge-text: #3730a3;
-  --input-bg: #f8fafc;
-  --input-border: #cbd5e1;
-}
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   LAYOUT & NAVBAR REFACTOR (GLASSMORPHISM)
-   ────────────────────────────────────────────────────────────────────────── */
-.stricked-menu, .header-area {
-  background-color: var(--header-bg) !important;
-  backdrop-filter: blur(12px) !important;
-  border-bottom: 1px solid var(--header-border) !important;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.stricked-menu .main-menu ul li a, .header-area .main-menu ul li a {
-  color: var(--nav-text) !important;
-  transition: color 0.2s ease;
-}
-.stricked-menu .main-menu ul li a:hover, .header-area .main-menu ul li a:hover {
-  color: var(--nav-text-hover) !important;
-}
-
-/* Invert White Logo against Light Headers */
-[data-theme="light"] .header-logo img {
-  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(1.2);
-}
-
-/* Hardcoded Template Sub-Section Overrides */
-.service-style-three, .contact-area, .about-area, .hero-style-two, .brand-area, .footer, .cta-area {
-  background-color: var(--section-bg) !important;
-  background-image: none !important;
-  transition: background-color 0.3s ease;
-}
-
-/* Base resets */
-.text-white { color: var(--color-text-main) !important; }
-.bg-dark { background-color: var(--color-bg-dark) !important; }
-.text-main { color: var(--color-text-main) !important; }
-
-/* Global Form Resets to ensure readability across themes */
-input, textarea, select {
-  background-color: var(--input-bg) !important;
-  border: 1px solid var(--input-border) !important;
-  color: var(--color-text-main) !important;
-}
-input:focus, textarea:focus, select:focus {
-  border-color: var(--color-primary) !important;
-  box-shadow: var(--focus-ring) !important;
-}
-
-/* Invert Client Logos in Light Mode */
-[data-theme="light"] .cs-brand-item img {
-  filter: invert(1) hue-rotate(180deg) brightness(0.6) contrast(1.2) !important;
 }

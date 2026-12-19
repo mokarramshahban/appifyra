@@ -84,9 +84,11 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="hero hero-style-two hero-style-three pos-rel overflow-hidden bg-slate-50 dark:bg-[#060813] dark:bg-[url('/assets/img/bg/hero-bg03.png')] dark:bg-cover dark:bg-center"
+      className="hero hero-style-two hero-style-three bg_img pos-rel overflow-hidden"
       style={{ 
-        
+        backgroundImage: 'url(/assets/img/bg/hero-bg03.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
         paddingTop: '130px',
         paddingBottom: '50px'
       }}
@@ -105,7 +107,7 @@ export default function HeroSection() {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          opacity: 'var(--video-opacity, 0.28)',
+          opacity: 0.28,
           zIndex: 0,
           pointerEvents: 'none'
         }}
@@ -113,13 +115,13 @@ export default function HeroSection() {
 
       {/* Dark Gradient Mask Overlay */}
       <div 
-        className="hero-video-gradient-mask"
         style={{
           position: 'absolute',
           top: 0,
           left: 0,
           width: '100%',
           height: '100%',
+          background: 'radial-gradient(circle at center, rgba(1, 3, 21, 0.4) 0%, rgba(1, 3, 21, 0.85) 100%)',
           zIndex: 1,
           pointerEvents: 'none'
         }}
@@ -139,23 +141,23 @@ export default function HeroSection() {
                     className="d-inline-flex align-items-center gap-2 px-3 py-2"
                     style={{
                       backgroundColor: 'rgba(174, 109, 254, 0.18)',
-                      border: '1px solid var(--input-border)',
+                      border: '1px solid rgba(174, 109, 254, 0.4)',
                       borderRadius: '30px',
                       backdropFilter: 'blur(8px)'
                     }}
                   >
-                    <span className="badge bg-blue-100 text-blue-900 dark:bg-blue-900/50 dark:text-blue-200 !text-slate-700 dark:text-white" style={{ fontSize: '11px', borderRadius: '15px' }}>NEW</span>
-                    <span className="text-main" style={{ fontSize: '14px', fontWeight: '500' }}>
+                    <span className="badge bg-primary" style={{ fontSize: '11px', borderRadius: '15px' }}>NEW</span>
+                    <span className="text-white" style={{ fontSize: '14px', fontWeight: '500' }}>
                       🚀 Next-Gen IT Services & Verified University Training
                     </span>
                   </div>
                 </div>
 
-                <h1 className="title text-main my-3" style={{ fontWeight: '800', lineHeight: '1.2' }}>
+                <h1 className="title text-white my-3" style={{ fontWeight: '800', lineHeight: '1.2' }}>
                   Empowering Tech Innovation & Industry Training
                 </h1>
                 
-                <p className="content !text-slate-700 dark:!text-slate-900 dark:!text-slate-700 dark:text-white my-2" style={{ fontSize: '17px', maxWidth: '580px', lineHeight: '1.6' }}>
+                <p className="content text-white-50 my-2" style={{ fontSize: '17px', maxWidth: '580px', lineHeight: '1.6' }}>
                   Appifyra delivers enterprise-grade software development, cloud architecture, and degree-aligned industrial internship programs to shape the future of IT.
                 </p>
 
@@ -164,11 +166,14 @@ export default function HeroSection() {
                   <Link 
                     to="/services" 
                     className="btn btn-lg"
-                    style={{ fontWeight: '700',
+                    style={{
+                      background: 'linear-gradient(90deg, #431DAB 0%, #AE6DFE 100%)',
+                      color: '#fff',
+                      fontWeight: '700',
                       padding: '14px 32px',
                       borderRadius: '12px',
-                      boxShadow: 'var(--shadow-primary)'
-                     }}
+                      boxShadow: '0 10px 25px rgba(67, 29, 171, 0.4)'
+                    }}
                   >
                     <span>Explore Our Services <i className="far fa-arrow-right ms-2"></i></span>
                   </Link>
@@ -183,29 +188,32 @@ export default function HeroSection() {
                       borderColor: 'rgba(255, 255, 255, 0.25)'
                     }}
                   >
-                    <span><i className="far fa-user-graduate me-2" style={{ color: 'var(--color-primary-light)' }}></i> View All Programs</span>
+                    <span><i className="far fa-user-graduate me-2" style={{ color: '#ae6dfe' }}></i> View All Programs</span>
                   </Link>
                 </div>
 
                 {/* Live Stats Strip */}
                 <div 
-                  className="row g-3 p-3 mt-3 mb-0 bg-white dark:bg-[#0d1226] border border-indigo-200 border-b-4 border-b-blue-500 shadow-sm dark:border-none" style={{ 
-                    
+                  className="row g-3 p-3 text-white mt-3 mb-0"
+                  style={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
                     borderRadius: '16px',
-                    boxShadow: 'var(--shadow-sm)',
+                    backdropFilter: 'blur(10px)',
                     width: '100%',
-                    maxWidth: '560px' }}
+                    maxWidth: '560px'
+                  }}
                 >
                   <div className="col-4 border-end border-secondary">
-                    <div className="h3 mb-0" style={{ fontWeight: '700', color: 'var(--color-success)' }}>500+</div>
+                    <div className="h3 text-white mb-0" style={{ fontWeight: '700', color: '#4ade80' }}>500+</div>
                     <div className="text-muted" style={{ fontSize: '12px' }}>Students Trained</div>
                   </div>
                   <div className="col-4 border-end border-secondary">
-                    <div className="h3 mb-0" style={{ fontWeight: '700', color: 'var(--color-primary-light)' }}>100+</div>
+                    <div className="h3 text-white mb-0" style={{ fontWeight: '700', color: '#ae6dfe' }}>100+</div>
                     <div className="text-muted" style={{ fontSize: '12px' }}>Projects Shipped</div>
                   </div>
                   <div className="col-4">
-                    <div className="h3 mb-0" style={{ fontWeight: '700', color: 'var(--color-success)' }}>100%</div>
+                    <div className="h3 text-white mb-0" style={{ fontWeight: '700', color: '#38bdf8' }}>100%</div>
                     <div className="text-muted" style={{ fontSize: '12px' }}>Verifiable Certs</div>
                   </div>
                 </div>
@@ -215,16 +223,21 @@ export default function HeroSection() {
             {/* Right Column: Quick Application / Inquiry Form Box with Dual Tabs */}
             <div className="col-lg-6 d-flex flex-column">
               <div 
-                className="p-4 p-md-5 pos-rel h-100 d-flex flex-column justify-content-between mb-0 bg-white dark:bg-[#0d1226] border border-indigo-200 border-b-4 border-b-blue-500 shadow-sm dark:border-none" style={{ borderRadius: '24px',
-                  
-                  boxShadow: 'var(--card-shadow)' }}
+                className="p-4 p-md-5 text-white pos-rel h-100 d-flex flex-column justify-content-between mb-0"
+                style={{
+                  borderRadius: '24px',
+                  border: '1px solid rgba(174, 109, 254, 0.4)',
+                  backgroundColor: 'rgba(9, 5, 54, 0.88)',
+                  backdropFilter: 'blur(12px)',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7)'
+                }}
               >
                 <div>
                   {/* Form Mode Selector Tabs */}
-                  <div className="d-flex gap-2 p-1 mb-4" style={{ backgroundColor: 'var(--input-bg)', borderRadius: '14px', border: '1px solid var(--input-border)' }}>
+                  <div className="d-flex gap-2 p-1 mb-4" style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.12)' }}>
                     <button
                       type="button"
-                      className={`btn flex-fill py-2 btn-sm ${formTab === 'internship' ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md dark:bg-blue-600/80 font-semibold' : 'btn-link !text-slate-600 dark:!text-slate-400 text-decoration-none'}`}
+                      className={`btn flex-fill py-2 btn-sm ${formTab === 'internship' ? 'btn-primary' : 'btn-link text-white-50 text-decoration-none'}`}
                       style={{ borderRadius: '10px', fontWeight: '600', fontSize: '13px' }}
                       onClick={() => { setFormTab('internship'); setSubmitted(false); }}
                     >
@@ -232,8 +245,8 @@ export default function HeroSection() {
                     </button>
                     <button
                       type="button"
-                      className={`btn flex-fill py-2 btn-sm ${formTab === 'service' ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md dark:bg-blue-600/80 font-semibold' : 'btn-link !text-slate-600 dark:!text-slate-400 text-decoration-none'}`}
-                      style={{ borderRadius: '10px', fontWeight: '600', fontSize: '13px',   }}
+                      className={`btn flex-fill py-2 btn-sm ${formTab === 'service' ? 'btn-primary' : 'btn-link text-white-50 text-decoration-none'}`}
+                      style={{ borderRadius: '10px', fontWeight: '600', fontSize: '13px', backgroundColor: formTab === 'service' ? '#7541c8' : 'transparent', borderColor: 'transparent' }}
                       onClick={() => { setFormTab('service'); setSubmitted(false); }}
                     >
                       <i className="fas fa-briefcase me-1"></i> Client Service Request
@@ -241,15 +254,15 @@ export default function HeroSection() {
                   </div>
 
                   <div className="d-flex align-items-center justify-content-between mb-2">
-                    <span className="badge bg-blue-100 text-blue-900 dark:bg-blue-900/50 dark:text-blue-200 !text-slate-700 dark:text-white px-3 py-1" style={{ borderRadius: '8px', fontSize: '11px' }}>
+                    <span className="badge bg-primary px-3 py-1" style={{ borderRadius: '8px', fontSize: '11px' }}>
                       {formTab === 'internship' ? 'QUICK APPLY' : 'SERVICE INQUIRY'}
                     </span>
-                    <span style={{ color: 'var(--color-success)', fontSize: '13px', fontWeight: '600' }}>
+                    <span style={{ color: '#4ade80', fontSize: '13px', fontWeight: '600' }}>
                       <i className="fas fa-check-circle me-1"></i> {formTab === 'internship' ? 'Open Enrollments' : 'Fast Response (24h)'}
                     </span>
                   </div>
 
-                  <h3 className="text-main mb-1" style={{ fontWeight: '700' }}>
+                  <h3 className="text-white mb-1" style={{ fontWeight: '700' }}>
                     {formTab === 'internship' ? 'Apply for Internship' : 'Hire Us for Your Project'}
                   </h3>
                   <p className="text-muted mb-3" style={{ fontSize: '13px' }}>
@@ -260,9 +273,9 @@ export default function HeroSection() {
                 </div>
 
                 {submitted ? (
-                  <div className="p-4 text-center my-auto" style={{ backgroundColor: 'rgba(74, 222, 128, 0.1)', borderRadius: '16px', border: '1px solid var(--card-bg)' }}>
-                    <i className="fas fa-check-circle mb-3" style={{ fontSize: '42px', color: 'var(--color-success)' }}></i>
-                    <h4 className="text-main">
+                  <div className="p-4 text-center my-auto" style={{ backgroundColor: 'rgba(74, 222, 128, 0.1)', borderRadius: '16px', border: '1px solid rgba(74, 222, 128, 0.4)' }}>
+                    <i className="fas fa-check-circle mb-3" style={{ fontSize: '42px', color: '#4ade80' }}></i>
+                    <h4 className="text-white">
                       {formTab === 'internship' ? 'Application Received!' : 'Service Request Received!'}
                     </h4>
                     <p className="text-muted mt-2" style={{ fontSize: '14px' }}>
@@ -292,8 +305,8 @@ export default function HeroSection() {
                         <div className="col-12">
                           <label className="form-label text-muted mb-1" style={{ fontSize: '13px' }}>Program Track *</label>
                           <select 
-                            className="form-select text-main"
-                            style={{ backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', borderRadius: '10px' }}
+                            className="form-select text-white"
+                            style={{ backgroundColor: '#090536', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '10px' }}
                             value={internshipForm.duration}
                             onChange={(e) => setInternshipForm({ ...internshipForm, duration: e.target.value })}
                           >
@@ -305,8 +318,8 @@ export default function HeroSection() {
                         <div className="col-12">
                           <label className="form-label text-muted mb-1" style={{ fontSize: '13px' }}>Target Domain *</label>
                           <select 
-                            className="form-select text-main"
-                            style={{ backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', borderRadius: '10px' }}
+                            className="form-select text-white"
+                            style={{ backgroundColor: '#090536', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '10px' }}
                             value={internshipForm.domain}
                             onChange={(e) => setInternshipForm({ ...internshipForm, domain: e.target.value })}
                           >
@@ -326,8 +339,8 @@ export default function HeroSection() {
                             </label>
                             <input 
                               type="text" 
-                              className="form-control text-main"
-                              style={{ backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', borderRadius: '10px' }}
+                              className="form-control text-white"
+                              style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(174, 109, 254, 0.5)', borderRadius: '10px' }}
                               placeholder="e.g. Cyber Security, AI/ML..."
                               value={customDomain}
                               onChange={(e) => setCustomDomain(e.target.value)}
@@ -342,8 +355,8 @@ export default function HeroSection() {
                         <div className="col-12">
                           <label className="form-label text-muted mb-1" style={{ fontSize: '13px' }}>Service Needed *</label>
                           <select 
-                            className="form-select text-main"
-                            style={{ backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', borderRadius: '10px' }}
+                            className="form-select text-white"
+                            style={{ backgroundColor: '#090536', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '10px' }}
                             value={serviceForm.serviceType}
                             onChange={(e) => setServiceForm({ ...serviceForm, serviceType: e.target.value })}
                           >
@@ -359,8 +372,8 @@ export default function HeroSection() {
                         <div className="col-12">
                           <label className="form-label text-muted mb-1" style={{ fontSize: '13px' }}>Target Timeline / Launch Goal *</label>
                           <select 
-                            className="form-select text-main"
-                            style={{ backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', borderRadius: '10px' }}
+                            className="form-select text-white"
+                            style={{ backgroundColor: '#090536', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '10px' }}
                             value={serviceForm.timeline}
                             onChange={(e) => setServiceForm({ ...serviceForm, timeline: e.target.value })}
                           >
@@ -374,9 +387,9 @@ export default function HeroSection() {
                         <div className="col-12">
                           <label className="form-label text-muted mb-1" style={{ fontSize: '13px' }}>Project Summary / Requirements *</label>
                           <textarea 
-                            className="form-control text-main"
+                            className="form-control text-white"
                             rows={2}
-                            style={{ backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', borderRadius: '10px', fontSize: '13px' }}
+                            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '10px', fontSize: '13px' }}
                             placeholder="Briefly describe what features or application you need built..."
                             value={serviceForm.message}
                             onChange={(e) => setServiceForm({ ...serviceForm, message: e.target.value })}
@@ -388,7 +401,7 @@ export default function HeroSection() {
 
                     <div className="mt-3">
                       {!currentUser && (
-                        <p className="!text-slate-700 dark:text-slate-400 mb-2 text-center" style={{ fontSize: '12px' }}>
+                        <p className="text-muted mb-2 text-center" style={{ fontSize: '12px' }}>
                           <i className="fab fa-google text-danger me-1"></i> Google Verification required on submit to prevent spam
                         </p>
                       )}
@@ -396,12 +409,14 @@ export default function HeroSection() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="btn btn-lg w-100 font-weight-bold"
-                        style={{ borderRadius: '12px',
+                        className="btn btn-lg w-100 text-white font-weight-bold"
+                        style={{
+                          background: 'linear-gradient(90deg, #431DAB 0%, #AE6DFE 100%)',
+                          borderRadius: '12px',
                           padding: '14px',
-                          boxShadow: 'var(--shadow-primary)',
+                          boxShadow: '0 10px 25px rgba(67, 29, 171, 0.5)',
                           fontSize: '15px'
-                         }}
+                        }}
                       >
                         {isSubmitting ? (
                           <span><i className="fas fa-spinner fa-spin me-2"></i> Submitting & Verifying...</span>
