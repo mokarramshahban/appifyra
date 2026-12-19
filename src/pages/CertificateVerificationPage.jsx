@@ -75,7 +75,7 @@ export default function CertificateVerificationPage() {
                 <label className="text-white mb-2" style={{ fontWeight: '500' }}>
                   Certificate ID / Serial Number:
                 </label>
-                <div className="input-group mb-3">
+                <div className="d-flex flex-column flex-sm-row gap-2 gap-sm-0 mb-3">
                   <input
                     type="text"
                     className="form-control text-white"
@@ -85,7 +85,7 @@ export default function CertificateVerificationPage() {
                     style={{
                       backgroundColor: 'rgba(255, 255, 255, 0.05)',
                       border: '1px solid rgba(103, 128, 210, 0.4)',
-                      borderRadius: '10px 0 0 10px',
+                      borderRadius: '10px',
                       padding: '14px 20px',
                       fontSize: '16px',
                       color: '#ffffff'
@@ -94,13 +94,13 @@ export default function CertificateVerificationPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="btn"
+                    className="btn ms-sm-2 flex-shrink-0"
                     style={{
                       background: 'linear-gradient(90deg, #431DAB 0%, #AE6DFE 100%)',
                       color: '#fff',
-                      padding: '0 30px',
+                      padding: '14px 28px',
                       fontWeight: '600',
-                      borderRadius: '0 10px 10px 0'
+                      borderRadius: '10px'
                     }}
                   >
                     {loading ? <i className="fas fa-spinner fa-spin"></i> : <span><i className="far fa-search me-2"></i> Verify Credential</span>}
@@ -145,8 +145,8 @@ export default function CertificateVerificationPage() {
                 {result ? (
                   <div>
                     {/* Top Action Control Bar */}
-                    <div className="d-flex justify-content-between align-items-center mb-4 no-print">
-                      <span className="badge bg-success px-3 py-2" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
+                    <div className="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 mb-4 no-print">
+                      <span className="badge bg-success px-3 py-2 text-center" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
                         <i className="fas fa-check-circle me-1"></i> VERIFIED OFFICIAL CREDENTIAL
                       </span>
                       <button onClick={handlePrintCert} className="btn btn-success px-4 py-2" style={{ borderRadius: '10px', fontWeight: '700', boxShadow: '0 4px 15px rgba(74, 222, 128, 0.4)' }}>
@@ -164,16 +164,16 @@ export default function CertificateVerificationPage() {
                         boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(74, 222, 128, 0.25)'
                       }}
                     >
-                      <div className="text-center py-4">
-                        <img src="/assets/img/logo/appifyra logo white.svg" alt="Appifyra" style={{ height: '56px', marginBottom: '20px' }} />
-                        <h2 className="text-uppercase mb-1" style={{ letterSpacing: '6px', fontSize: '20px', color: '#a5b4fc', fontWeight: '700' }}>
+                      <div className="text-center py-3 py-md-4">
+                        <img src="/assets/img/logo/appifyra logo white.svg" alt="Appifyra" style={{ height: 'clamp(38px, 8vw, 56px)', marginBottom: '16px' }} />
+                        <h2 className="text-uppercase mb-1" style={{ letterSpacing: 'clamp(2px, 1vw, 6px)', fontSize: 'clamp(14px, 3.5vw, 20px)', color: '#a5b4fc', fontWeight: '700' }}>
                           Certificate of Completion
                         </h2>
-                        <p className="text-muted mb-4" style={{ fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase' }}>
+                        <p className="text-muted mb-3 mb-md-4" style={{ fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase' }}>
                           This Credential is Proudly Awarded To
                         </p>
                         
-                        <h1 className="text-white mb-3" style={{ fontWeight: '800', fontSize: '42px', color: '#4ade80', letterSpacing: '1px' }}>
+                        <h1 className="text-white mb-3" style={{ fontWeight: '800', fontSize: 'clamp(26px, 7vw, 42px)', color: '#4ade80', letterSpacing: '1px', wordBreak: 'break-word' }}>
                           {result.studentName}
                         </h1>
 
@@ -195,7 +195,7 @@ export default function CertificateVerificationPage() {
                           
                           return (
                             <div className="mb-4">
-                              <h3 className="mb-2" style={{ color: '#c084fc', fontWeight: '700', fontSize: '30px' }}>
+                              <h3 className="mb-2" style={{ color: '#c084fc', fontWeight: '700', fontSize: 'clamp(20px, 5vw, 30px)', wordBreak: 'break-word' }}>
                                 {title}
                               </h3>
                               {cleanDuration && (
@@ -208,16 +208,16 @@ export default function CertificateVerificationPage() {
                         })()}
 
                         {/* Certificate Badges & Signatory Footer Grid */}
-                        <div className="mt-5 pt-4" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.15)' }}>
-                          <div className="row align-items-center">
-                            <div className="col-4 text-start">
+                        <div className="mt-4 mt-md-5 pt-4" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.15)' }}>
+                          <div className="row align-items-center gy-4">
+                            <div className="col-12 col-md-4 text-center text-md-start">
                               <span className="text-muted text-uppercase d-block" style={{ fontSize: '11px', letterSpacing: '1px' }}>Certificate ID</span>
                               <strong className="text-warning font-monospace d-block mb-2" style={{ fontSize: '16px' }}>{result.certificateId}</strong>
                               <span className="text-muted text-uppercase d-block" style={{ fontSize: '11px', letterSpacing: '1px' }}>Issue Date</span>
                               <strong className="text-white" style={{ fontSize: '14px' }}>{result.issueDate || 'July 26, 2026'}</strong>
                             </div>
 
-                            <div className="col-4 text-center">
+                            <div className="col-12 col-md-4 text-center">
                               <div 
                                 className="d-inline-flex flex-column align-items-center justify-content-center"
                                 style={{
@@ -233,7 +233,7 @@ export default function CertificateVerificationPage() {
                               </div>
                             </div>
 
-                            <div className="col-4 text-end">
+                            <div className="col-12 col-md-4 text-center text-md-end">
                               <span className="text-muted text-uppercase d-block" style={{ fontSize: '11px', letterSpacing: '1px' }}>Performance Grade</span>
                               <strong className="text-info d-block" style={{ fontSize: '16px' }}>{result.performanceGrade || result.grade || 'Excellence (A+)'}</strong>
                             </div>
@@ -252,17 +252,21 @@ export default function CertificateVerificationPage() {
                     }}
                   >
                     <div className="mb-3">
-                      <span 
+                      <span
+                        className="d-inline-flex align-items-center justify-content-center gap-2 text-center"
                         style={{
                           backgroundColor: 'rgba(248, 113, 113, 0.2)',
                           color: '#f87171',
-                          padding: '12px 20px',
-                          borderRadius: '50px',
-                          fontSize: '14px',
-                          fontWeight: '700'
+                          padding: '10px 18px',
+                          borderRadius: '16px',
+                          fontSize: 'clamp(11px, 3vw, 13px)',
+                          fontWeight: '700',
+                          lineHeight: '1.4',
+                          maxWidth: '100%'
                         }}
                       >
-                        <i className="fas fa-exclamation-triangle me-2"></i> INVALID OR UNVERIFIED CERTIFICATE ID
+                        <i className="fas fa-exclamation-triangle flex-shrink-0"></i>
+                        <span>INVALID OR UNVERIFIED CERTIFICATE ID</span>
                       </span>
                     </div>
                     <h4 className="mt-4 text-white">No Matching Credential Found</h4>

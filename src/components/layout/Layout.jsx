@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import BackToTop from './BackToTop';
+import MobileBottomNav from './MobileBottomNav';
 import Preloader from '../common/Preloader';
 
 export default function Layout() {
@@ -15,6 +16,7 @@ export default function Layout() {
       </main>
       <Footer />
       <BackToTop />
+      <MobileBottomNav />
     </div>
   );
 }
